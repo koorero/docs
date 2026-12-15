@@ -1,0 +1,12 @@
+site_name: Koorero
+site_description: Documentation for the Koorero Prolog runtime and tools
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+repo_url: https://github.com/koorero/docs
+edit_uri: edit/main/docs/
+
+theme:
+  name: mkdocs
+
+nav:
+  - Home: index.md
+  - Project setup: project-setup.md
