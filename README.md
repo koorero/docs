@@ -2,6 +2,8 @@
 
 The public documentation for the Koorero Prolog runtime, standard library, and project tooling.
 
+[Read the Koorero documentation](https://koorerodocs.readthedocs.io/en/latest/).
+
 ## Build locally
 
 ```sh
