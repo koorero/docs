@@ -1,6 +1,7 @@
-# Project setup
+# Projects and dependencies
 
-These commands use the Rust Koorero launcher, Docker, and the GitHub CLI. The
+These commands use the Rust project launcher (`$LAUNCHER` in the
+[command-line guide](command-line.md)), Docker, and the GitHub CLI. The
 release catalog currently provides a Linux ARM64 VM. Private release artifacts
 require GitHub and GHCR access.
 
@@ -23,8 +24,8 @@ accept `latest`, an exact version, or a semantic version range such as
 ## Resolve and install
 
 ```sh
-koorero init
-koorero install
+"$LAUNCHER" init
+"$LAUNCHER" install
 ```
 
 `init` caches the selected Paka release and creates `project.lock.pl` if it
@@ -38,3 +39,16 @@ artifacts.
 Run `koorero update` after changing `project.pl` or to refresh the locked
 versions. Run `koorero install` again to apply the new lockfile. Commit
 `project.lock.pl` and ignore the generated `deps/` and `.koorero/` directories.
+
+For a local release catalog, pass `--index FILE` to `init` or `update`.
+For private project dependencies, set `KOORERO_GITHUB_TOKEN` in the launcher's
+environment so Paka can authenticate its GitHub requests.
+
+```sh
+"$LAUNCHER" update --index /path/to/catalog.json
+"$LAUNCHER" install
+```
+
+The launcher finds the nearest `project.pl` by walking up from the current
+directory. The `install` subcommand here materializes the project's dependencies
+from `project.lock.pl`.
