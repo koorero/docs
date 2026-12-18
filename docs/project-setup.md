@@ -1,9 +1,8 @@
 # Projects and dependencies
 
-These commands use the Rust project launcher (`$LAUNCHER` in the
-[command-line guide](command-line.md)), Docker, and the GitHub CLI. The
-release catalog currently provides a Linux ARM64 VM. Private release artifacts
-require GitHub and GHCR access.
+Project commands require Docker and the GitHub CLI. The release catalog
+currently provides a Linux ARM64 VM. Private release artifacts require
+GitHub and GHCR access.
 
 ## Declare the project
 
@@ -24,12 +23,12 @@ accept `latest`, an exact version, or a semantic version range such as
 ## Resolve and install
 
 ```sh
-"$LAUNCHER" init
-"$LAUNCHER" install
+koorero init
+koorero install
 ```
 
 `init` caches the selected Paka release and creates `project.lock.pl` if it
-is missing. The launcher runs Paka on the latest stable bootstrap VM. The
+is missing. Koorero runs Paka on the latest stable bootstrap VM. The
 lockfile records the project's own VM and the exact library and dependency
 artifacts.
 
@@ -41,14 +40,15 @@ versions. Run `koorero install` again to apply the new lockfile. Commit
 `project.lock.pl` and ignore the generated `deps/` and `.koorero/` directories.
 
 For a local release catalog, pass `--index FILE` to `init` or `update`.
-For private project dependencies, set `KOORERO_GITHUB_TOKEN` in the launcher's
-environment so Paka can authenticate its GitHub requests.
+For private project dependencies, set `KOORERO_GITHUB_TOKEN` in your shell so Paka can authenticate its GitHub requests.
 
 ```sh
-"$LAUNCHER" update --index /path/to/catalog.json
-"$LAUNCHER" install
+koorero update --index /path/to/catalog.json
+koorero install
 ```
 
-The launcher finds the nearest `project.pl` by walking up from the current
-directory. The `install` subcommand here materializes the project's dependencies
-from `project.lock.pl`.
+Koorero finds the nearest `project.pl` by walking up from the current directory.
+
+The [unified CLI design](cli-surface.md#installed-shell-commands) proposes
+`koorero install commands` for installing the project's declared shell commands.
+It prepares the dependencies as part of the same operation.

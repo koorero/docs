@@ -1,6 +1,6 @@
 # Write a command-line script
 
-Use the engine's `--project-command` mode to consult explicit source files
+Use `koorero --project-command` to consult explicit source files
 and run a module's zero-argument entry point. This mode runs one command and
 returns a shell exit status.
 
@@ -21,7 +21,7 @@ main :-
 Run it from the directory containing the file.
 
 ```sh
-"$VM" --project-command greet:main greet.pl -- 'Ada Lovelace'
+koorero --project-command greet:main greet.pl -- 'Ada Lovelace'
 ```
 
 The output is `Hello, Ada Lovelace!`. Keep the `--` separator even when
@@ -49,7 +49,7 @@ main :-
 
 ```sh
 printf 'hello from stdin\n' |
-  "$VM" --project-command line:main line.pl --
+  koorero --project-command line:main line.pl --
 ```
 
 ## Handle exit status

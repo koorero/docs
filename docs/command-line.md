@@ -1,17 +1,36 @@
 # Command line
 
-Koorero currently has separate executables for the Prolog engine, the Rust
-project launcher, and the formatter. Each may be named `koorero` in its build
-directory. These guides use `$VM`, `$LAUNCHER`, and `$FORMATTER` respectively to
-refer to paths to those executables. Use absolute paths so the commands also
-work from a project directory.
+## Set up your shell
+
+All examples assume `koorero` is on your PATH. Koorero lives under `~/.koorero`,
+with the executable in `~/.koorero/bin`. An installer is still in development.
+
+Add this line to your shell's startup file, such as `~/.zshrc` for zsh or
+`~/.bashrc` for interactive Bash. Run it in your current shell to use it
+immediately.
+
+```sh
+export PATH="$HOME/.koorero/bin:$PATH"
+```
+
+Once the command is in place, run `command -v koorero` to check that your
+shell resolves it to `~/.koorero/bin/koorero`.
+
+## Command syntax
+
+The [unified CLI design](cli-surface.md) uses `koorero VERB [OBJECT]`.
+For example, `koorero install` restores project dependencies.
+The proposed `koorero install commands` also builds and publishes the
+project's commands to your PATH. `koorero upgrade self` will update the
+launcher binary. Docker image pulls and project lockfile updates have
+their own workflows.
 
 ## Start the Prolog prompt
 
-Run the engine with no arguments to open the interactive top level.
+Run `koorero` with no arguments to open the interactive top level.
 
 ```sh
-"$VM"
+koorero
 ```
 
 Enter a goal followed by a period. The prompt displays variable bindings.
@@ -39,7 +58,7 @@ route(melbourne, ballarat).
 Pass the file before starting the top level.
 
 ```sh
-"$VM" routes.pl
+koorero routes.pl
 ```
 
 Then query `route(melbourne, Destination).` at the prompt. You can also load
@@ -53,7 +72,7 @@ an explicit output predicate to print results. Combine the goals into one
 quoted argument and call `halt` to exit after printing.
 
 ```sh
-"$VM" -f routes.pl -g 'findall(D, route(melbourne, D), Ds), write(Ds), nl, halt'
+koorero -f routes.pl -g 'findall(D, route(melbourne, D), Ds), write(Ds), nl, halt'
 ```
 
 This prints `[geelong,ballarat]`. Single shell quotes protect the Prolog
@@ -82,5 +101,5 @@ can use both of its local dependency directories.
 ```sh
 KOORERO_LIB="$PWD/deps/library" \
 KOORERO_LIBRARY_PATH="$PWD/deps/packages" \
-"$VM" routes.pl
+koorero routes.pl
 ```
